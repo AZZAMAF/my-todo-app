@@ -11,7 +11,7 @@ export default function List() {
 
     if (!todos || todos.length === 0) {
         return (
-            <p className="text-center font-['Pixelify_Sans'] text-red-900/30 text-[30px] mt-10">
+            <p className="text-center font-['Pixelify_Sans'] text-red-900/30 text-2xl sm:text-[30px] mt-6 sm:mt-10">
                 NO TASKS FOUND...
             </p>
         );
@@ -19,7 +19,7 @@ export default function List() {
 
     return (
         <AnimatePresence>
- <ul className="flex flex-col gap-4 p-2">
+ <ul className="flex flex-col gap-3 sm:gap-4 sm:p-2">
             {state.todos.map(todo => (
                 <Todo key={todo.id} todo={todo}  />
             ))}

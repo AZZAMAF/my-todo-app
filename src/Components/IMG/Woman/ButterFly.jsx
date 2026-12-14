@@ -6,7 +6,7 @@ export default function ButterFly1(){
                 src="/IMG_TODO/IMG-WOMAN/image 3.png" 
                 alt="Astronot"
                 /* Ukuran 400px biar mantap, rotate disesuaiin biar gak kaku */
-                tclassName="w-[180px] h-auto  object-conain drop-shadow-2xl opacity-90"
+                className="w-[180px] h-auto  object-contain drop-shadow-2xl opacity-90"
             />
         </div>
         <div className="fixed bottom-[-10px] left-[-10px] z-[60] pointer-events-none ">

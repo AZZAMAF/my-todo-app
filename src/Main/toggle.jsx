@@ -17,7 +17,6 @@ export default function GenderToggle() {
 
             {/* Track Toggle - Lebar 70, Posisi Tengah-Tengah */}
             <div
-                onClick={() => setIsWoman(!isWoman)}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70px] h-[250px] bg-[#b85c5c] border-4 border-[#7a1a1a] rounded-full cursor-pointer p-1.5 shadow-2xl"
             >
                 {/* Bulatan Putih (Knob) */}

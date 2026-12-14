@@ -6,6 +6,7 @@ const ActionButton = ({ Image: img, label, onClick, isOpen, index }) => {
     return (
         <div className="absolute top-40 left-[-530px]">
             <button
+                type="button"
                 onClick={onClick}
                 aria-label={label}
                 className={`absolute right-160  flex items-center justify-center w-[100px] h-[100px] 
@@ -28,6 +29,13 @@ const ActionButton = ({ Image: img, label, onClick, isOpen, index }) => {
         </div>
     )
 }
+// Daftar emote, di-export biar bisa dipakai juga di layout mobile
+export const MOODS = [
+    { id: "sad", Image: '/IMG_TODO/EMOTE/Sadd.png', label: "sad" },
+    { id: "happy", Image: '/IMG_TODO/EMOTE/Happy.png', label: "happy" },
+    { id: "angry", Image: '/IMG_TODO/EMOTE/Angry.png', label: "Angry"},
+]
+
 export default function MoodButton() {
     // const { isOpen, setIsopen } = useContext(EmoteContext)
     const [isOpen, setIsopen] = useState(false)
@@ -41,11 +49,7 @@ export default function MoodButton() {
 
     }
 
-    const Actions = [
-        { id: "sad", Image: '/IMG_TODO/EMOTE/Sadd.png', label: "sad" },
-        { id: "happy", Image: '/IMG_TODO/EMOTE/Happy.png', label: "happy" },
-        { id: "angry", Image: '/IMG_TODO/EMOTE/Angry.png', label: "Angry"},
-    ]
+    const Actions = MOODS
 
 
     return (
@@ -60,6 +64,7 @@ export default function MoodButton() {
                                 onClick={() => Emotebutton(action.Image)} />
                         ))}
                         <button
+                            type="button"
                             onClick={() => setIsopen(!isOpen)}
                             className={`" absolute flex items-center justify-center w-[100px] h-[100px] 
                             rounded-full border-[6px] shadow-xl flex-shrink-0 mr-[45px] right-[560px] top-[10px] hover:scale-105 

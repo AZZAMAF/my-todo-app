@@ -47,17 +47,17 @@ export default function Todo({ todo }) {
                 transition: { duration: 0.2, ease: "easeIn" }
             }}
             onClick={handleCheck} // Tips: Klik dimana aja buat checklist
-            className="flex items-center gap-4 w-full bg-white/80 p-4 rounded-xl cursor-pointer hover:bg-white transition-all border-b-4 border-red-100"
+            className="flex items-center gap-3 sm:gap-4 w-full bg-white/80 p-3 sm:p-4 rounded-xl cursor-pointer hover:bg-white transition-all border-b-4 border-red-100"
         >
             {/* Custom Checkbox */}
             <input
                 type="checkbox"
                 checked={todo.completed}
                 onChange={(e) => e.stopPropagation()} // Supaya gak double trigger dengan div onClick
-                className="w-8 h-8 accent-red-600 cursor-pointer"
+                className="w-6 h-6 sm:w-8 sm:h-8 shrink-0 accent-red-600 cursor-pointer"
             />
 
-            <div className="flex flex-col flex-1" onClick={() => setEditing(true)}>
+            <div className="flex flex-col flex-1 min-w-0" onClick={() => setEditing(true)}>
                 {editing ? (
                     <input
                         value={todo.text}
@@ -69,7 +69,7 @@ export default function Todo({ todo }) {
                     />
                 ) :
                     (
-                        <span className={`text-2xl font-['Pixelify_Sans'] leading-tight 
+                        <span className={`text-xl sm:text-2xl font-['Pixelify_Sans'] leading-tight break-words 
                         ${todo.completed ? 'line-through text-red-900/40 italic' : 'text-red-950'}`}>
                             {todo.text || "Untitled Task"}
                         </span>
@@ -86,8 +86,8 @@ export default function Todo({ todo }) {
                     e.stopPropagation(); // Biar gak ketrigger handleCheck pas mau hapus
                     handleDelete();
                 }}
-                className="p-3 bg-red-50 text-red-600 rounded-lg hover:bg-red-600 
-                hover:text-white transition-colors border border-red-100 cursor-pointer"
+                className="p-2 sm:p-3 bg-red-50 text-red-600 rounded-lg hover:bg-red-600 
+                hover:text-white transition-colors border border-red-100 cursor-pointer shrink-0"
                 title="Delete Task"
             >
                 <Trash2 size={20} />
