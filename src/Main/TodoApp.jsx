@@ -7,7 +7,7 @@ import Title from "../Components/Title";
 import TvFrame from "../Components/TvFrame";
 import ScreenTV from "../Components/ScreenTv";
 import Emote from "../Components/Emote";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import ManAsset from "../Components/IMG/Man/ManAsset";
 import Man from "./Man";
@@ -64,24 +64,38 @@ export default function TodoApp() {
     const [state, dispatch] = useImmerReducer(todoReducer, initialState)
     const [gender, setGender] = useState("man");
     const [isLoading, setIsLoading] = useState(false)
+    // Tema tujuan. Diganti LANGSUNG pas toggle diklik, biar knob toggle
+    // langsung geser (gak nunggu loading selesai dulu).
+    const [targetGender, setTargetGender] = useState("man");
+    // Penanda lagi proses ganti tema, biar klik berkali-kali gak bikin
+    // timer numpuk (dulu klik 2x = tema ganti 2x / kedip-kedip).
+    const isSwitching = useRef(false);
 
 
     const handleSwitchGender = () => {
+        if (isSwitching.current) return;
+        isSwitching.current = true;
 
+        const next = gender === "man" ? "woman" : "man";
+        setTargetGender(next); // 1. knob langsung geser
+
+        // 2. kasih waktu animasi knob selesai, baru masuk loading DVD
         setTimeout(() => {
             setIsLoading(true)
-        }, 1000);
+        }, 600);
 
+        // 3. loading bar jalan 3 detik (sekali penuh), baru ganti tema
         setTimeout(() => {
-            setGender(prev => prev === "man" ? "woman" : "man")
+            setGender(next)
             setIsLoading(false)
-        }, 5500)
+            isSwitching.current = false;
+        }, 600 + 3000)
     }
 
     return (
         <TodoContext.Provider value={state}>
             <TodoDispatchContext.Provider value={dispatch}>
-                <GenderContext.Provider value={{ gender, handleSwitchGender }}>
+                <GenderContext.Provider value={{ gender, targetGender, handleSwitchGender }}>
                     {
                         isLoading ? (
                             <Loading gender={gender}/>

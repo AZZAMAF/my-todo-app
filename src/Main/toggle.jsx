@@ -4,10 +4,11 @@ import { GenderContext } from "./TodoContext";
 
 export default function GenderToggle() {
     
-    const { gender, handleSwitchGender } = useContext(GenderContext);
-    const isWoman = gender === "woman";
+    // Pakai targetGender (bukan gender) biar knob langsung geser pas diklik
+    const { targetGender, handleSwitchGender } = useContext(GenderContext);
+    const isWoman = targetGender === "woman";
     return (
-        <div onClick={handleSwitchGender} className="absolute top-[145px] right-[-100px] w-[150px] h-[350px] font-['Pixelify_Sans'] uppercase">
+        <div onClick={handleSwitchGender} className="absolute top-[145px] right-[-100px] w-[150px] h-[350px] font-['Pixelify_Sans'] uppercase cursor-pointer select-none">
 
             {/* Label MAN - Kiri Atas */}
             <span className={`absolute top-0 left-0 text-5xl transition-all duration-500 z-10
