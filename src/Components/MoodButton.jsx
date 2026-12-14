@@ -1,3 +1,4 @@
+import { MOODS } from "./moods"
 
 import { useContext, useState } from "react"
 import { EmoteContext, GenderContext } from "../Main/TodoContext"
@@ -29,12 +30,6 @@ const ActionButton = ({ Image: img, label, onClick, isOpen, index }) => {
         </div>
     )
 }
-// Daftar emote, di-export biar bisa dipakai juga di layout mobile
-export const MOODS = [
-    { id: "sad", Image: '/IMG_TODO/EMOTE/Sadd.png', label: "sad" },
-    { id: "happy", Image: '/IMG_TODO/EMOTE/Happy.png', label: "happy" },
-    { id: "angry", Image: '/IMG_TODO/EMOTE/Angry.png', label: "Angry"},
-]
 
 export default function MoodButton() {
     // const { isOpen, setIsopen } = useContext(EmoteContext)

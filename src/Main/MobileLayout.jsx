@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { Plus } from "lucide-react";
 import List from "./List";
 import { EmoteContext, GenderContext, TodoContext, TodoDispatchContext } from "./TodoContext";
-import { MOODS } from "../Components/MoodButton";
+import { MOODS } from "../Components/moods";
 
 // Layout khusus layar kecil (HP & tablet berdiri).
 // Isinya sama kayak versi TV, cuma disusun atas-ke-bawah pakai flexbox,
