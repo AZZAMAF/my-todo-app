@@ -2,16 +2,20 @@ import { motion } from "motion/react";
 
 export default function Loading({ gender }) {
     return (
-        <div className="h-screen w-full bg-[#000714] flex flex-col items-center justify-center font-['Pixelify_Sans'] text-white">
-            {/* Image dengan lebar 736px sesuai request */}
+        <div className="relative h-dvh w-full overflow-hidden bg-[#000714] flex flex-col items-center justify-end pb-[6vh] px-6 font-['Pixelify_Sans'] text-white">
+            {/* Gambar DVD full 1 layar (kayak background).
+                object-cover = gambar dibesarin sampe nutup layar.
+                Di HP berdiri pakai object-contain biar logo DVD gak kepotong
+                (warna latar gambarnya sama persis #000714, jadi tetap keliatan full).
+                object-[50%_70%] = geser gambar dikit ke atas biar tulisan VIDEO gak ketiban loading bar. */}
             <img
                 src="/IMG_TODO/LOADING/image 9.png"
                 alt="Loading"
-                className="w-[736px] mb-4 object-contain"
+                className="absolute inset-0 w-full h-full object-cover object-[50%_70%] portrait:object-contain pointer-events-none"
             />
 
-            {/* Container Loading Bar */}
-            <div className="flex flex-col items-start w-[736px]">
+            {/* Container Loading Bar (di atas gambar, nempel bawah) */}
+            <div className="relative flex flex-col items-start w-full max-w-[736px]">
                 {/* Teks Loading */}
                 <p className="text-4xl mb-2 tracking-widest">loading...</p>
 
@@ -34,7 +38,7 @@ export default function Loading({ gender }) {
                 </div>
             </div>
 
-            <p className="mt-6 text-xl text-gray-400 animate-pulse">CHANGING TO {gender === "man" ? "WOMAN" : "MAN"}...</p>
+            <p className="relative mt-6 text-xl text-gray-400 animate-pulse">CHANGING TO {gender === "man" ? "WOMAN" : "MAN"}...</p>
         </div>
     )
 }
