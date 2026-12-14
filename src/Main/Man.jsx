@@ -17,14 +17,14 @@ import useScreenSize from "../hooks/useScreenSize";
 export default function Man() {
     const [currentMood, setCurrentMood] = useState('/IMG_TODO/EMOTE/Happy.png')
     const {gender} = useContext(GenderContext)
-    const {isDesktop, scale} = useScreenSize()
+    const {isDesktop, scale, width, height} = useScreenSize()
 
     return (
         <BGMain showSideStrips={isDesktop}>
             <EmoteContext.Provider value={{ currentMood, setCurrentMood }}>
                 {isDesktop ? (
                     // LAYOUT DESKTOP: desain TV asli (1920x1080), di-scale biar muat di layar
-                    <Stage scale={scale}>
+                    <Stage scale={scale} width={width} height={height}>
                         {gender === "man" ? <ManAsset /> : <WomanAsset />}
 
                         <div className="relative z-10 mx-auto w-full max-w-[1300px] h-full flex justify-center items-center">

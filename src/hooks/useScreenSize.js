@@ -10,6 +10,8 @@ function readScreen() {
     const height = window.innerHeight;
 
     return {
+        width,
+        height,
         // Layar lebar & landscape (laptop, desktop, tablet tidur) -> pakai layout TV.
         // Selain itu (HP, tablet berdiri) -> pakai layout mobile.
         isDesktop: width >= 1024 && width > height,
