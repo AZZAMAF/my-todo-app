@@ -10,32 +10,48 @@ import ScreenTV from "../Components/ScreenTv";
 import Form from "./Form";
 import GenderToggle from "./toggle";
 import WomanAsset from "../Components/IMG/Woman/WomanAsset";
+import Stage from "../Components/Stage";
+import MobileLayout from "./MobileLayout";
+import useScreenSize from "../hooks/useScreenSize";
 
 export default function Man() {
     const [currentMood, setCurrentMood] = useState('/IMG_TODO/EMOTE/Happy.png')
     const {gender} = useContext(GenderContext)
+    const {isDesktop, scale, width, height} = useScreenSize()
+
     return (
-        <BGMain>
-            {gender === "man" ?<ManAsset /> :<WomanAsset/> }
+        <BGMain showSideStrips={isDesktop}>
             <EmoteContext.Provider value={{ currentMood, setCurrentMood }}>
-                <Emote />
+                {isDesktop ? (
+                    // LAYOUT DESKTOP: desain TV asli (1920x1080), di-scale biar muat di layar
+                    <Stage scale={scale} width={width} height={height}>
+                        {gender === "man" ? <ManAsset /> : <WomanAsset />}
 
-                <GenderToggle/>
-                <div className="absolute  bottom-[-20px] z-10 w-[1038px] h-[982px] flex items-center justify-center origin-bottom transform scale-[1.0]">
+                        <div className="relative z-10 mx-auto w-full max-w-[1300px] h-full flex justify-center items-center">
+                            <Emote />
 
-                    <Title />
+                            <GenderToggle/>
+                            <div className="absolute  bottom-[-20px] z-10 w-[1038px] h-[982px] flex items-center justify-center">
 
-                    {/* //* 1. LAYAR PUTIH (Kecil & Masuk Frame)  */}
-                    <ScreenTV>
-                        <List />
-                    </ScreenTV>
-                    {/* 2. FRAME TV (Ukuran 1300-an px sesuai aset asli) */}
-                    <TvFrame />
-                    <div className="absolute inset-0 z-30 pointer-events-none">
+                                <Title />
 
-                        <Form />
-                    </div>
-                </div>
+                                {/* //* 1. LAYAR PUTIH (Kecil & Masuk Frame)  */}
+                                <ScreenTV>
+                                    <List />
+                                </ScreenTV>
+                                {/* 2. FRAME TV (Ukuran 1300-an px sesuai aset asli) */}
+                                <TvFrame />
+                                <div className="absolute inset-0 z-30 pointer-events-none">
+
+                                    <Form />
+                                </div>
+                            </div>
+                        </div>
+                    </Stage>
+                ) : (
+                    // LAYOUT MOBILE: HP & tablet berdiri, susunan atas-ke-bawah biasa
+                    <MobileLayout />
+                )}
             </EmoteContext.Provider>
 
         </BGMain>

@@ -4,10 +4,11 @@ import { GenderContext } from "./TodoContext";
 
 export default function GenderToggle() {
     
-    const { gender, handleSwitchGender } = useContext(GenderContext);
-    const isWoman = gender === "woman";
+    // Pakai targetGender (bukan gender) biar knob langsung geser pas diklik
+    const { targetGender, handleSwitchGender } = useContext(GenderContext);
+    const isWoman = targetGender === "woman";
     return (
-        <div onClick={handleSwitchGender} className="absolute top-[145px] right-[-100px] w-[150px] h-[350px] font-['Pixelify_Sans'] uppercase">
+        <div onClick={handleSwitchGender} className="absolute top-[145px] right-[-100px] w-[150px] h-[350px] font-['Pixelify_Sans'] uppercase cursor-pointer select-none">
 
             {/* Label MAN - Kiri Atas */}
             <span className={`absolute top-0 left-0 text-5xl transition-all duration-500 z-10
@@ -17,7 +18,6 @@ export default function GenderToggle() {
 
             {/* Track Toggle - Lebar 70, Posisi Tengah-Tengah */}
             <div
-                onClick={() => setIsWoman(!isWoman)}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70px] h-[250px] bg-[#b85c5c] border-4 border-[#7a1a1a] rounded-full cursor-pointer p-1.5 shadow-2xl"
             >
                 {/* Bulatan Putih (Knob) */}
